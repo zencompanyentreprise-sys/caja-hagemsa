@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_server
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: caja_dev
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    restart: always
+    networks:
+      - backend
+  phpmyadmin:
+    image: phpmyadmin:5.2-apache
+    container_name: phpmyadmin_cajadev
+    ports:
+      - 8081:80
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: hgadmin
+      MYSQL_PASSWORD: HgTic2019
+    networks:
+      - backend
+
+volumes:
+  mysqldata:
+
+networks:
+  backend:
+    external: true
+

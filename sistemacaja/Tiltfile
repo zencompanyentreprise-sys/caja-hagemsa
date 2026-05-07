@@ -1,0 +1,6 @@
+docker_compose([
+    'mysqldb/docker-compose.yml',
+    'caja-api/docker-compose.yml',
+])
+
+docker_build('caja-api', 'caja-api')

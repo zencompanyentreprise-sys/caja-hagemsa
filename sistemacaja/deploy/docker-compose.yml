@@ -1,0 +1,21 @@
+services:
+    caja-api:
+        image: caja-api
+        build: ../caja-api
+        env_file: caja-api.integration.env
+        ports:
+            - "8080:8080"
+        environment:
+            - PORT=8080
+        networks:
+            - backend
+    caja-app:
+        image: caja-app
+        build:
+            context: ../caja-app
+            dockerfile: Dockerfile.dev
+        ports:
+            - "5000:5173"
+networks:
+    backend:
+        external: true
